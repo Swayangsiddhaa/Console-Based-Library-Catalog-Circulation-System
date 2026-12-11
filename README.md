@@ -64,6 +64,3 @@ Enter choice (1-5): 1
 [Book] ID: B102  | Title: Effective Java         | Author: Joshua Bloch    | Genre: Programming | Status: Available
 [Mag ] ID: M201  | Title: IEEE Spectrum          | Issue #: 42             | Status: Available
 Use code with caution.
-
-
-Ai project tha thik hobe ?
