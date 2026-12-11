@@ -1,71 +1,65 @@
-# Console-Based Library Catalog & Circulation System
+# Library Management System (Java)
 
-A Java-based **Console-Based Library Catalog & Circulation System** built to demonstrate core **Object-Oriented Programming (OOP)** principles, clean interface design, and in-memory data management using the Java Collections Framework.
-
----
-
-## Key Features
-- **Catalog Management:** Add new books and view all available or issued books and magazines in a formatted table.
-- **Circulation Tracking:** Issue items to students and process returns while preventing duplicate checkouts.
-- **Pre-loaded Sample Data:** Initializes with sample books and magazines for immediate testing.
-- **Input Validation:** Handles invalid menu inputs and non-existent item IDs gracefully.
+A console-based **Library Management System** built in Java that demonstrates core Object-Oriented Programming (OOP) principles, Java Collections, and persistent `.txt` file storage.
 
 ---
 
-## OOP Concepts & Java Features Demonstrated
-1. **Abstraction:** `LibraryItem` is an `abstract` base class defining the blueprint and common attributes for all library assets, enforcing the `displayDetails()` contract on subclasses.
-2. **Encapsulation:** Fields (`itemId`, `title`, `isIssued`, etc.) are marked `private` and accessed strictly through controlled getter and setter methods.
-3. **Inheritance:** `Book` and `Magazine` extend `LibraryItem`, reusing parent properties via `super()` while adding specialized fields (`author`, `genre`, `issueNumber`).
-4. **Polymorphism:**
-   - **Method Overriding:** `Book` and `Magazine` override `displayDetails()` to format output specific to their item type.
-   - **Runtime Polymorphism (Dynamic Method Dispatch):** `LibraryManager` iterates over `LibraryItem` references and dynamically invokes the appropriate subclass `displayDetails()` method at runtime.
-5. **Interfaces & Loose Coupling:** `LibraryOperations` defines the service contract implemented by `LibraryManager`, allowing `LibraryManagementOOP` to interact via a polymorphic interface reference.
-6. **Collections Framework:** Uses `HashMap<String, LibraryItem>` and `HashMap<String, String>` for fast O(1) average-time lookup of catalog items and student issue records.
+## Features
+
+- **Inventory & User Management:** Add, view, and search Books, Magazines, Students, and Faculty members.
+- **Keyword Search:** Search the catalog dynamically by Item ID, Title, or Author name.
+- **Role-Based Borrowing & Fine Rules:**
+  - **Students:** Maximum limit of **3 items** | **₹5/day** fine after a 7-day loan period.
+  - **Faculty:** Maximum limit of **10 items** | **₹0** late fine.
+- **Automated FIFO Waitlist:** Automatically queues users when an item is already issued and alerts the next user in line upon return.
+- **Persistent File Storage:** Saves all changes automatically to `catalog.txt`, `users.txt`, and `loans.txt` so data persists across restarts.
+
+---
+
+## OOP Concepts & Data Structures Used
+
+| Concept / Structure | Implementation in Project |
+| :--- | :--- |
+| **Abstraction** | `LibraryItem` and `User` abstract base classes define core contracts. |
+| **Inheritance** | `Book` and `Magazine` extend `LibraryItem`; `Student` and `Faculty` extend `User`. |
+| **Polymorphism** | Overridden `calculateFine()`, `getMaxLimit()`, `displayDetails()`, and `toFileString()` methods. |
+| **Collections** | `LinkedHashMap` (ordered catalog/users), `HashMap` (fast loan lookups), `Queue` / `LinkedList` (FIFO waitlists). |
+| **File I/O** | `PrintWriter`, `FileWriter`, and `Scanner` for CSV-style `.txt` persistence. |
 
 ---
 
 ## Project Structure
+
 ```text
-├── LibraryManagementOOP.java   # Complete source code (Models, Interface, Service, and Main CLI)
-└── README.md                   # Project documentation
+├── LibrarySystem.java   # Complete source code (Models, Manager, and CLI Menu)
+├── catalog.txt          # Auto-generated file storing books, magazines, and waitlists
+├── users.txt            # Auto-generated file storing registered students and faculty
+└── loans.txt            # Auto-generated file tracking active loans and due dates
 ```
 
 ---
 
-## How to Compile and Run
+## How to Run
 
-### Prerequisites
-- **Java Development Kit (JDK) 8** or higher installed.
-
-### Steps
-1. Open your terminal or command prompt in the project directory.
-2. Compile the Java source file:
+### 1. Local Machine (Terminal / VS Code / IntelliJ)
+1. Ensure **Java JDK 8 or higher** is installed (`java -version`).
+2. Save the source code as `LibrarySystem.java` *(remove `%%writefile LibrarySystem.java` from line 1 if present)*.
+3. Compile and run:
    ```bash
-   javac LibraryManagementOOP.java
+   javac LibrarySystem.java
+   java LibrarySystem
    ```
-3. Run the compiled program:
+
+### 2. Google Colab / Jupyter Notebook
+1. Paste the code (with `%%writefile LibrarySystem.java` on line 1) into a cell and run it.
+2. In the next cell, compile and execute:
    ```bash
-   java LibraryManagementOOP
+   !javac LibrarySystem.java && java LibrarySystem
    ```
 
 ---
 
-## Sample Output
-```text
--> Added: Clean Code
--> Added: Effective Java
--> Added: IEEE Spectrum
-
-=== LIBRARY MANAGEMENT SYSTEM (OOP) ===
-1. View All Books & Magazines
-2. Add New Book
-3. Issue Item to Student
-4. Return Item
-5. Exit
-Enter choice (1-5): 1
-
---- LIBRARY CATALOG ---
-[Book] ID: B101  | Title: Clean Code             | Author: Robert Martin   | Genre: Programming | Status: Available
-[Book] ID: B102  | Title: Effective Java         | Author: Joshua Bloch    | Genre: Programming | Status: Available
-[Mag ] ID: M201  | Title: IEEE Spectrum          | Issue #: 42             | Status: Available
-```
+## Default Sample Data
+On first run, if no `.txt` files exist, the system automatically initializes:
+- **Items:** `B101` (*Clean Code*), `B102` (*Effective Java*), `M201` (*IEEE Spectrum*)
+- **Users:** `S01` (*Aarav* - Student), `S02` (*Diya* - Student), `F01` (*Dr. Sharma* - Faculty)
